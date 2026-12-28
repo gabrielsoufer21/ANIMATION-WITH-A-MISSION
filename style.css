@@ -1,1617 +1,563 @@
-/* ================================================= */
-/* CONFIGURAÇÕES GERAIS */
-/* ================================================= */
+/* ============================================================
+   Site animações — style.css
+   Estilo inspirado nas referências: fundo preto, títulos
+   gigantes em fonte condensada e maiúscula sobrepostos ao
+   vídeo, etiquetas pequenas acima dos títulos, vídeos de
+   cantos bem arredondados e muito respiro entre as seções.
+   ============================================================ */
 
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+:root {
+  --preto: #050505;
+  --preto-suave: #101014;
+  --branco: #ffffff;
+  --cinza: #a1a1a6;
+  --cinza-escuro: #515154;
+  --roxo: #bf5af2;
+  --laranja: #ff9f0a;
+  --azul: #2997ff;
+  --verde: #30d158;
+  --rosa: #ff375f;
+  /* Fonte condensada dos títulos gigantes */
+  --condensada: "Arial Narrow", "HelveticaNeue-CondensedBold",
+    "Roboto Condensed", Impact, system-ui, sans-serif;
+  --sem-serifa: -apple-system, BlinkMacSystemFont, "SF Pro Text",
+    system-ui, sans-serif;
 }
 
+* { box-sizing: border-box; }
 
-html {
-    scroll-behavior: smooth;
-}
-
+html { scroll-behavior: smooth; }
 
 body {
-    font-family: 'Poppins', sans-serif;;
-    background: #121212;
-    color: #ffffff;
+  margin: 0;
+  background: var(--preto);
+  color: var(--branco);
+  font-family: var(--sem-serifa);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+::selection { background: rgba(191, 90, 242, 0.45); }
+
+/* Etiqueta pequena em maiúsculas, acima dos títulos */
+.etiqueta {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: var(--cinza);
+}
+.etiqueta-escura { color: var(--cinza-escuro); }
+
+/* Selinho que marca onde ainda vai entrar vídeo/imagem real */
+.selo-exemplo {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  z-index: 4;
+  margin: 0;
+  padding: 6px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(8px);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+/* ===== Topo: vídeo passando atrás + título gigante na frente ===== */
+.topo {
+  position: relative;
+  min-height: min(94vh, 900px);
+  min-height: min(94svh, 900px);
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+  background: var(--preto);
+}
+
+/* O vídeo real de fundo (quando você trocar o exemplo por ele) */
+.fundo-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Exemplo animado que fica no lugar do vídeo por enquanto:
+   bolhas de cor se mexendo atrás do título */
+.fundo-exemplo {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(120% 90% at 80% 0%, #2b1055 0%, transparent 55%),
+    radial-gradient(100% 80% at 10% 90%, #3d0c02 0%, transparent 55%),
+    var(--preto);
+}
+.bolha {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(50px);
+  opacity: 0.75;
+  animation: flutuar 9s ease-in-out infinite alternate;
+}
+.bolha-roxa {
+  width: 46vw; height: 46vw; max-width: 520px; max-height: 520px;
+  right: -8%; top: -12%;
+  background: var(--roxo);
+}
+.bolha-laranja {
+  width: 34vw; height: 34vw; max-width: 380px; max-height: 380px;
+  left: -6%; bottom: 6%;
+  background: var(--laranja);
+  animation-delay: -3s;
+}
+.bolha-azul {
+  width: 26vw; height: 26vw; max-width: 300px; max-height: 300px;
+  left: 38%; top: 8%;
+  background: var(--azul);
+  animation-delay: -5s;
+}
+.bolha-rosa {
+  width: 20vw; height: 20vw; max-width: 230px; max-height: 230px;
+  right: 22%; bottom: 18%;
+  background: var(--rosa);
+  animation-delay: -7s;
+}
+@keyframes flutuar {
+  from { transform: translate(0, 0) scale(1); }
+  to { transform: translate(-4vw, 5vh) scale(1.15); }
+}
+
+/* Véu escuro embaixo: deixa o título legível sobre qualquer vídeo */
+.topo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(
+    180deg,
+    rgba(5, 5, 5, 0.25) 0%,
+    rgba(5, 5, 5, 0) 35%,
+    rgba(5, 5, 5, 0.55) 72%,
+    rgba(5, 5, 5, 0.92) 100%
+  );
+  pointer-events: none;
+}
+
+.topo-texto {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 120px clamp(20px, 5vw, 56px) clamp(36px, 7vh, 72px);
+}
+
+/* Título ENORME, condensado, maiúsculo e apertado */
+.topo h1 {
+  margin: 14px 0 0;
+  font-family: var(--condensada);
+  font-size: clamp(72px, 19vw, 230px);
+  font-weight: 800;
+  line-height: 0.86;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+}
+.topo h1 span { display: block; }
+/* Primeira palavra só no contorno, para dar o estilo das referências */
+.titulo-contorno {
+  color: transparent;
+  -webkit-text-stroke: 2px rgba(255, 255, 255, 0.9);
+}
+
+/* Texto pequeno de apoio embaixo do título gigante */
+.topo-apoio {
+  margin: 22px 0 0;
+  max-width: 430px;
+  font-size: 17px;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+/* Botão pequeno e claro */
+.botao-claro {
+  display: inline-block;
+  margin-top: 26px;
+  padding: 13px 26px;
+  border-radius: 999px;
+  background: var(--branco);
+  color: var(--preto);
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: transform 0.25s ease, background 0.25s ease;
+}
+.botao-claro:hover, .botao-claro:active {
+  transform: scale(1.04);
+  background: #e8e8ed;
+}
+
+/* ===== Seções ===== */
+.secao {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: clamp(64px, 12vh, 130px) clamp(20px, 5vw, 56px);
+}
+
+/* Rótulo pequeno à esquerda + linha fina até o fim */
+.rotulo-linha {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 26px;
+}
+.rotulo-linha .linha {
+  flex: 1;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.18);
+}
+
+/* Título gigante de seção, condensado e maiúsculo */
+.titulo-secao {
+  margin: 12px 0 0;
+  font-family: var(--condensada);
+  font-size: clamp(56px, 11vw, 130px);
+  font-weight: 800;
+  line-height: 0.9;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+}
+.titulo-escuro { color: var(--preto); }
+
+/* ===== Último lançamento: retângulo grande arredondado ===== */
+.video-grande {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  border-radius: clamp(20px, 4vw, 36px);
+  overflow: hidden;
+  background: var(--preto-suave);
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+.video-grande:hover, .video-grande:active {
+  transform: scale(1.01);
+  box-shadow: 0 30px 70px -25px rgba(191, 90, 242, 0.55);
+}
+
+/* O vídeo real, quando entrar, ocupa o retângulo inteiro */
+.video-real {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background: var(--preto);
+}
+
+/* Fundos coloridos dos exemplos (troque pelos vídeos reais) */
+.video-exemplo { position: absolute; inset: 0; }
+.fundo-roxo {
+  background:
+    radial-gradient(90% 120% at 85% 10%, rgba(255, 55, 95, 0.85), transparent 55%),
+    radial-gradient(80% 110% at 10% 95%, rgba(41, 151, 255, 0.8), transparent 55%),
+    linear-gradient(140deg, #3b1166, #160a2e);
+}
+.fundo-laranja {
+  background:
+    radial-gradient(100% 70% at 80% 0%, rgba(255, 214, 10, 0.9), transparent 55%),
+    linear-gradient(165deg, #ff9f0a, #c22e04);
+}
+.fundo-azul {
+  background:
+    radial-gradient(100% 70% at 15% 0%, rgba(100, 210, 255, 0.9), transparent 55%),
+    linear-gradient(165deg, #2997ff, #0b2a6b);
+}
+.fundo-verde {
+  background:
+    radial-gradient(100% 70% at 85% 0%, rgba(255, 214, 10, 0.75), transparent 55%),
+    linear-gradient(165deg, #30d158, #0a4d2e);
+}
+
+/* Título sobreposto embaixo do vídeo grande */
+.video-titulo {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 2;
+  padding: clamp(20px, 4vw, 40px);
+  background: linear-gradient(180deg, transparent, rgba(0, 0, 0, 0.72));
+}
+.video-titulo h2 {
+  margin: 0;
+  font-family: var(--condensada);
+  font-size: clamp(30px, 5.5vw, 58px);
+  font-weight: 800;
+  line-height: 0.95;
+  text-transform: uppercase;
+}
+.video-titulo p {
+  margin: 8px 0 0;
+  max-width: 480px;
+  font-size: 15px;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+/* Botão de play redondo, no centro do vídeo */
+.botao-play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 3;
+  width: 58px;
+  height: 58px;
+  transform: translate(-50%, -50%);
+  border: none;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--preto);
+  font-size: 20px;
+  cursor: pointer;
+  transition: transform 0.25s ease, background 0.25s ease;
+}
+.botao-play:hover, .botao-play:active {
+  transform: translate(-50%, -50%) scale(1.1);
+  background: var(--branco);
+}
+.botao-play-grande {
+  width: clamp(68px, 10vw, 92px);
+  height: clamp(68px, 10vw, 92px);
+  font-size: clamp(24px, 4vw, 34px);
+}
+
+/* ===== Shorts: verticais lado a lado, rolando para o lado ===== */
+.grade-shorts {
+  display: flex;
+  gap: clamp(12px, 2.5vw, 24px);
+  margin-top: 36px;
+  /* Espaço para o destaque ao passar o mouse não ser cortado */
+  padding: 12px 2px;
+  /* A fileira rola na horizontal (deslizando com o dedo/mouse).
+     A barra nativa fica escondida porque quem mostra a rolagem
+     é a barra desenhada embaixo, .barra-shorts — assim ela
+     aparece sempre, também no celular. */
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x proximity;
+  scrollbar-width: none; /* Firefox: esconde a barra nativa */
+  -webkit-overflow-scrolling: touch;
+}
+.grade-shorts::-webkit-scrollbar { display: none; } /* Chrome/Safari */
+
+.cartao-short {
+  position: relative;
+  /* Cada short tem largura fixa: a fileira fica mais larga que
+     a tela e por isso rola para o lado. O próximo short aparece
+     cortado na borda, mostrando que dá para continuar. */
+  flex: 0 0 clamp(240px, 46vw, 380px);
+  scroll-snap-align: start;
+  aspect-ratio: 9 / 16;
+  border-radius: clamp(16px, 3vw, 28px);
+  overflow: hidden;
+  background: var(--preto-suave);
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+.cartao-short:hover, .cartao-short:active {
+  transform: translateY(-6px) scale(1.02);
+  box-shadow: 0 24px 50px -20px rgba(0, 0, 0, 0.8);
+}
+/* Título sobreposto embaixo de cada short */
+.cartao-short h3 {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 2;
+  margin: 0;
+  padding: 34px 16px 16px;
+  background: linear-gradient(180deg, transparent, rgba(0, 0, 0, 0.72));
+  font-family: var(--condensada);
+  font-size: clamp(20px, 3.6vw, 34px);
+  font-weight: 800;
+  line-height: 0.95;
+  text-transform: uppercase;
+}
+.selo-canto { top: 12px; right: 12px; }
+
+/* Barra de rolagem horizontal embaixo dos shorts.
+   É um <input type="range"> vestido de barra: o trilho fino
+   atrás e a pecinha branca comprida que você arrasta.
+   O JavaScript pinta o trilho de roxo até onde já rolou,
+   usando a variável --preenchido. */
+.barra-shorts {
+  --preenchido: 0%;
+  -webkit-appearance: none;
+  appearance: none;
+  display: block;
+  width: 100%;
+  height: 28px; /* altura boa para o dedo pegar */
+  margin: 6px 0 0;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+}
+/* O trilho da barra (Chrome, Safari e Edge) */
+.barra-shorts::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    var(--roxo) var(--preenchido),
+    rgba(255, 255, 255, 0.18) var(--preenchido)
+  );
+}
+/* A pecinha que arrasta (Chrome, Safari e Edge) */
+.barra-shorts::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 72px;
+  height: 14px;
+  margin-top: -4px; /* centra a pecinha no trilho de 6px */
+  border: none;
+  border-radius: 999px;
+  background: var(--branco);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.55);
+  transition: transform 0.2s ease;
+}
+.barra-shorts:active::-webkit-slider-thumb { transform: scaleY(1.25); }
+/* O mesmo trilho e pecinha, no Firefox */
+.barra-shorts::-moz-range-track {
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.18);
+}
+.barra-shorts::-moz-range-progress {
+  height: 6px;
+  border-radius: 999px;
+  background: var(--roxo);
+}
+.barra-shorts::-moz-range-thumb {
+  width: 72px;
+  height: 14px;
+  border: none;
+  border-radius: 999px;
+  background: var(--branco);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.55);
+}
+/* Se um dia os shorts couberem todos na tela, a barra apaga
+   sozinha (o JavaScript desliga ela) */
+.barra-shorts:disabled { opacity: 0.35; cursor: default; }
+
+/* ===== Sobre: seção clara, texto à esquerda, imagem à direita ===== */
+.sobre {
+  max-width: none;
+  background: var(--branco);
+  color: var(--preto);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: clamp(28px, 6vw, 80px);
+  padding-left: max(clamp(20px, 5vw, 56px), calc((100vw - 1240px) / 2 + 56px));
+  padding-right: max(clamp(20px, 5vw, 56px), calc((100vw - 1240px) / 2 + 56px));
+}
+.sobre-texto p {
+  margin: 20px 0 0;
+  max-width: 520px;
+  font-size: 17px;
+  line-height: 1.65;
+  color: var(--cinza-escuro);
+}
+.sobre-texto .etiqueta { margin-top: 0; }
+
+.sobre-imagem {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: clamp(20px, 4vw, 36px);
+  object-fit: cover;
+  display: block;
+}
+.sobre-imagem-exemplo {
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(90% 110% at 85% 5%, rgba(191, 90, 242, 0.85), transparent 55%),
+    radial-gradient(80% 100% at 8% 95%, rgba(255, 159, 10, 0.85), transparent 55%),
+    linear-gradient(150deg, #123a6d, #0a1f3d);
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+/* No celular, texto em cima e imagem embaixo */
+@media (max-width: 720px) {
+  .sobre { grid-template-columns: 1fr; }
+  .botao-play { width: 48px; height: 48px; font-size: 17px; }
+  .botao-play-grande {
+    width: 68px; height: 68px; font-size: 24px;
+  }
+}
+
+/* ===== Rodapé ===== */
+.rodape {
+  padding: 56px 20px 72px;
+  text-align: center;
+}
+.rodape p:last-child {
+  margin: 12px 0 0;
+  font-size: 14px;
+  color: var(--cinza);
+}
+
+/* Aviso que aparece ao tocar num play de exemplo */
+.aviso {
+  position: fixed;
+  left: 50%;
+  bottom: 28px;
+  z-index: 10;
+  transform: translate(-50%, 16px);
+  margin: 0;
+  padding: 12px 20px;
+  border-radius: 999px;
+  background: rgba(28, 28, 32, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(10px);
+  font-size: 14px;
+  color: var(--branco);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+  max-width: calc(100vw - 40px);
+  text-align: center;
+}
+.aviso.mostrar {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+/* ===== Entrada suave das seções ao rolar (o JavaScript liga) ===== */
+.revelar {
+  opacity: 0;
+  transform: translateY(26px);
+  transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.revelar.visivel {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Quem prefere menos movimento: sem animações */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .bolha { animation: none; }
+  .revelar { opacity: 1; transform: none; transition: none; }
+  .video-grande, .cartao-short, .botao-claro, .botao-play,
+  .barra-shorts::-webkit-slider-thumb { transition: none; }
 }
-
-
-/* ================================================= */
-/* MENU */
-/* ================================================= */
-
-.menu {
-
-    position: fixed;
-
-    top: 0;
-    left: 0;
-
-    width: 100%;
-
-    height: 80px;
-
-    display: flex;
-
-    align-items: center;
-
-    justify-content: space-between;
-
-    padding: 0 6%;
-
-    z-index: 1000;
-
-    background: #FAF4E4;;
-
-    backdrop-filter: blur(10px);
-
-}
-
-
-.logo {
-
-    font-size: 13px;
-
-    font-weight: bold;
-
-    letter-spacing: 1px;
-
-    color: #121212;
-
-}
-
-
-
-nav {
-
-    display: flex;
-
-    gap: 30px;
-
-
-}
-
-
-nav a {
-
-    text-decoration: none;
-
-    color: #121212;
-
-    font-size: 11px;
-
-}
-
-
-.menu-button {
-
-    background:#121212;
-
-    color: #FAF4E4;
-
-    padding: 10px 18px;
-
-    border-radius: 20px;
-
-    text-decoration: none;
-
-    font-size: 10px;
-
-}
-
-
-/* ================================================= */
-/* BOTÃO PRINCIPAL */
-/* ================================================= */
-
-.main-button {
-
-    display: inline-block;
-
-    background: #FAF4E4;
-
-    color: #121212;
-
-    padding: 13px 24px;
-
-    border-radius: 30px;
-
-    text-decoration: none;
-
-    font-size: 11px;
-
-    margin-top: 25px;
-
-}
-
-.main-button2 {
-
-    display: inline-block;
-
-    background: #FAF4E4;
-
-    color: #121212;
-
-    padding: 13px 24px;
-
-    border-radius: 30px;
-
-    text-decoration: none;
-
-    font-size: 11px;
-
-    margin-top: 25px;
-
-}
-
-
-/* ================================================= */
-/* SEÇÃO INICIAL */
-/* ================================================= */
-
-.hero {
-
-    min-height: 110vh;
-
-    display: flex;
-
-    align-items: center;
-
-    justify-content: center;
-
-    text-align: center;
-
-    padding: 100px 20px;
-
-    background-image:
-        url("Imagens/inicial.png");
-
-    background-size: cover;
-
-    background-position: center 20%;
-
-    background-color: #FAF4E4;
-
-}
-
-
-.hero-content {
-
-    max-width: 750px;
-
-}
-
-
-
-
-.hero h1 {
-
-    font-size: 100px;
-
-    line-height: 0.95;
-
-    letter-spacing: 1px;
-
-}
-
-
-
-
-/* ================================================= */
-/* SEÇÕES*/
-/* ================================================= */
-
-.video-section,
-.participate,
-.final-section {
-
-    min-height: 100vh;
-
-    padding: 120px 7%;
-
-}
-
-
-.section-title {
-
-    text-align: center;
-
-    margin-bottom: 50px;
-
-}
-
-
-.section-title p {
-
-    font-size: 9px;
-
-    letter-spacing: 2px;
-
-    margin-bottom: 12px;
-
-}
-
-
-.section-title h2 {
-
-    font-size: 40px;
-
-    letter-spacing: -2px;
-
-}
-
-
-/* =========================================================
-   SEÇÃO DA FOTO + ABA DE TEXTO
-========================================================= */
-
-.historia-section {
-    position: relative;
-
-    width: 100%;
-
-    /* A altura inicial é somente a foto */
-    height: 65vh;
-
-    min-height: 500px;
-
-    background: transparent;
-
-    /*
-       IMPORTANTE:
-       permite que o círculo ultrapasse
-       a parte inferior da seção.
-    */
-    overflow: visible;
-}
-
-
-/* =========================================================
-   FOTO DE FUNDO
-========================================================= */
-
-.historia-image {
-    width: 100%;
-    height: 100%;
-
-    background-image: url("Imagens/Informativo.png");
-
-    background-size: 130%;
-
-    background-position: center;
-
-    background-repeat: no-repeat;
-
-    background-color: #FAF4E4;
-}
-
-
-/* =========================================================
-   LINHA NA PARTE INFERIOR DA FOTO
-========================================================= */
-
-.historia-toggle {
-    position: absolute;
-
-    left: 0;
-    bottom: 0;
-
-    width: 100%;
-    height: 6px;
-
-    padding: 0;
-    margin: 0;
-
-    border: none;
-
-    background: #FAF4E4;
-
-    cursor: pointer;
-
-    z-index: 20;
-}
-
-
-/* =========================================================
-   BOTÃO CIRCULAR
-========================================================= */
-
-.historia-toggle span {
-
-    position: absolute;
-
-    left: 50%;
-    top: 50%;
-
-    /*
-       Centraliza o círculo
-       na linha.
-    */
-    transform: translate(-50%, -50%);
-
-    width: 68px;
-    height: 68px;
-
-    display: flex;
-
-    align-items: center;
-    justify-content: center;
-
-    border-radius: 50%;
-
-    background: #FAF4E4;
-
-    color: #121212;
-
-    font-size: 30px;
-
-    font-weight: bold;
-
-    line-height: 1;
-
-    /*
-       Faz o círculo ficar
-       por cima da próxima seção.
-    */
-    z-index: 30;
-
-    transition:
-        transform 0.3s ease,
-        background 0.25s ease,
-        box-shadow 0.25s ease;
-}
-
-
-/* =========================================================
-   HOVER DO CÍRCULO
-========================================================= */
-
-.historia-toggle:hover span {
-
-    transform:
-        translate(-50%, -50%)
-        scale(1.08);
-
-    background: #FAF4E4;
-
-    box-shadow:
-        0 8px 25px rgba(0, 0, 0, 0.15);
-}
-
-
-/* =========================================================
-   ABA DE TEXTO
-========================================================= */
-
-.historia-panel {
-
-    width: 100%;
-
-    /*
-       Quando fechada, não aparece
-       e não ocupa espaço.
-    */
-    max-height: 0;
-
-    overflow: hidden;
-
-    background: #FAF4E4;
-
-    /*
-       Mantém a aba no fluxo normal
-       da página.
-    */
-    position: relative;
-
-    z-index: 10;
-
-    transition:
-        max-height 0.7s cubic-bezier(.77, 0, .18, 1);
-}
-
-
-/* =========================================================
-   ABA ABERTA
-========================================================= */
-
-.historia-panel.aberto {
-
-    /*
-       Aumente esse valor caso
-       tenha muito texto.
-    */
-    max-height: 1200px;
-}
-
-
-/* =========================================================
-   CONTEÚDO DA ABA
-========================================================= */
-
-.historia-content {
-
-    width: min(1000px, 90%);
-
-    margin: 0 auto;
-
-    padding: 70px 20px 100px;
-}
-
-
-/* =========================================================
-   TÍTULO
-========================================================= */
-
-.historia-content h2 {
-
-    margin: 0 0 25px;
-
-    font-size: 40px;
-
-    line-height: 1;
-
-    letter-spacing: -2px;
-
-    color: #121212;
-}
-
-
-/* =========================================================
-   TEXTOS
-========================================================= */
-
-.historia-content p {
-
-    margin: 0 0 35px;
-
-    max-width: 900px;
-
-    font-size: 15px;
-
-    line-height: 1.5;
-
-    color: #121212;
-}
-
-
-
-
-/* =========================================================
-   SETA QUANDO A ABA ESTIVER ABERTA
-========================================================= */
-
-.historia-toggle.aberto span {
-
-    transform:
-        translate(-50%, -50%)
-        rotate(180deg);
-}
-
-
-/*
-   Mantém o efeito de aumento quando
-   o mouse estiver sobre a seta aberta.
-*/
-
-.historia-toggle.aberto:hover span {
-
-    transform:
-        translate(-50%, -50%)
-        rotate(180deg)
-        scale(1.08);
-}
-
-
-/* =========================================================
-   CELULAR
-========================================================= */
-
-@media (max-width: 700px) {
-
-
-    /* -----------------------------------------
-       SEÇÃO DA FOTO
-    ----------------------------------------- */
-
-    .historia-section {
-
-        height: 60vh;
-
-        min-height: 450px;
-    }
-
-
-    /* -----------------------------------------
-       FOTO
-    ----------------------------------------- */
-
-    .historia-image {
-
-        background-position: center center;
-
-        background-size: contain;
-    }
-
-
-    /* -----------------------------------------
-       LINHA
-    ----------------------------------------- */
-
-    .historia-toggle {
-
-        height: 120px;
-    }
-
-
-    /* -----------------------------------------
-       CÍRCULO
-    ----------------------------------------- */
-
-    .historia-toggle span {
-
-        width: 58px;
-        height: 58px;
-
-        font-size: 25px;
-    }
-
-
-    /* -----------------------------------------
-       ABA
-    ----------------------------------------- */
-
-    .historia-panel.aberto {
-
-        max-height: 1600px;
-    }
-
-
-    /* -----------------------------------------
-       CONTEÚDO
-    ----------------------------------------- */
-
-    .historia-content {
-
-        width: 90%;
-
-        padding: 55px 5px 70px;
-    }
-
-
-    /* -----------------------------------------
-       TÍTULO
-    ----------------------------------------- */
-
-    .historia-content h2 {
-
-        font-size: 42px;
-
-        letter-spacing: -1px;
-    }
-
-
-    /* -----------------------------------------
-       TEXTO
-    ----------------------------------------- */
-
-    .historia-content p {
-
-        font-size: 19px;
-
-        line-height: 1.5;
-
-        margin-bottom: 30px;
-    }
-
-
-
-}
-
-
-/* =========================================================
-   CELULARES MUITO PEQUENOS
-========================================================= */
-
-@media (max-width: 400px) {
-
-    .historia-section {
-
-        height: 55vh;
-
-        min-height: 400px;
-    }
-
-
-    .historia-toggle span {
-
-        width: 52px;
-        height: 52px;
-
-        font-size: 23px;
-    }
-
-
-    .historia-content h2 {
-
-        font-size: 36px;
-    }
-
-
-    .historia-content p {
-
-        font-size: 18px;
-    }
-
-}
-
-/* ================================================= */
-/* CARROSSEL DE VÍDEOS */
-/* ================================================= */
-
-.carousel {
-    display: flex;
-    align-items: center;
-    gap: 20px;
-    width: 100%;
-}
-
-
-/* CONTAINER DOS VÍDEOS */
-
-.video-container {
-    display: flex;
-    gap: 20px;
-
-    width: 100%;
-
-    overflow-x: auto;
-    scroll-behavior: smooth;
-
-    padding: 20px 10px;
-
-    scrollbar-width: none;
-}
-
-.video-container::-webkit-scrollbar {
-    display: none;
-}
-
-
-/* CARD */
-
-.video-card {
-    width: 220px;
-    min-width: 220px;
-
-    flex-shrink: 0;
-
-    background: #121212;
-
-    border-radius: 8px;
-
-    overflow: hidden;
-
-    box-shadow:
-        0 5px 20px rgba(244, 243, 243, 0.08);
-
-    transition:
-        transform 0.3s ease,
-        box-shadow 0.3s ease;
-}
-
-
-/* VÍDEO YOUTUBE */
-
-.video-card iframe {
-    width: 100%;
-
-    aspect-ratio: 9 / 16;
-
-    display: block;
-
-    border: none;
-}
-
-
-/* DESTAQUE */
-
-.video-card.video-destaque {
-    transform: scale(1.08);
-
-    z-index: 10;
-
-    box-shadow:
-        0 20px 50px rgba(151, 151, 151, 0.25);
-}
-
-
-/* BOTÕES */
-
-.arrow {
-    width: 40px;
-    height: 40px;
-
-    min-width: 40px;
-
-    border-radius: 50%;
-
-    border: none;
-
-    background: #FAF4E4;
-
-    color:#121212;
-
-    cursor: pointer;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    z-index: 20;
-}
-
-.video-wrapper {
-    position: relative;
-    width: 100%;
-    aspect-ratio: 9 / 16;
-    overflow: hidden;
-}
-
-.video-wrapper iframe {
-    width: 100%;
-    height: 100%;
-    border: none;
-    display: block;
-}
-
-
-/* FOTO DE CAPA */
-
-.video-capa {
-    position: absolute;
-
-    top: 0;
-    left: 0;
-
-    width: 100%;
-    height: 100%;
-
-    object-fit: cover;
-
-    z-index: 2;
-
-    cursor: pointer;
-}
-
-
-/* BOTÃO PLAY */
-
-.play-button {
-    position: absolute;
-
-    top: 50%;
-    left: 50%;
-
-    transform: translate(-50%, -50%);
-
-    width: 60px;
-    height: 60px;
-
-    border: none;
-    border-radius: 50%;
-
-    background: rgba(255, 255, 255, 0.9);
-
-    color:#121212;
-
-    font-size: 25px;
-
-    cursor: pointer;
-
-    z-index: 3;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.play-button:hover {
-    transform: translate(-50%, -50%) scale(1.1);
-}
-
-.section-title {
-    color:#db2222;
-}
-
-/* ================================================= */
-/* CARROSSEL NO CELULAR */
-/* ================================================= */
-
-@media (max-width: 700px) {
-
-    .video-container {
-        display: flex;
-        overflow-x: auto;
-        scroll-snap-type: x mandatory;
-        gap: 15px;
-
-        padding: 15px 5px;
-
-        scrollbar-width: none;
-    }
-
-    .video-container::-webkit-scrollbar {
-        display: none;
-    }
-
-
-    .video-card {
-        width: 180px;
-        min-width: 180px;
-
-        scroll-snap-align: center;
-    }
-
-
-    /* SETAS */
-
-    .arrow {
-        display: flex;
-
-        width: 35px;
-        height: 35px;
-        min-width: 35px;
-
-        align-items: center;
-        justify-content: center;
-    }
-
-
-    /* OUTROS CARDS */
-
-    .participate-grid {
-        grid-template-columns: 1fr;
-    }
-
-
-    .participate-card img {
-        height: 220px;
-    }
-
-
-    .final-section h2 {
-        font-size: 43px;
-    }
-
-}
-
-/* ================================================= */
-/* REDES SOCIAIS */
-/* ================================================= */
-
-.social {
-
-    text-align: center;
-
-    margin-top: 80px;
-
-    transform: translateY(-150px);
-
-    color: #db2222;
-
-}
-
-
-.social p {
-
-    font-size: 14px;
-
-    letter-spacing: 2px;
-
-    margin-bottom: 5px;
-
-}
-
-
-.social-icons {
-
-    display: flex;
-
-    justify-content: center;
-
-    gap: 20px;
-
-}
-
-
-.social-icons a {
-
-    width: 70px;
-
-    height: 70px;
-
-    border-radius: 50%;
-
-    background: rgb(0, 0, 0);
-
-    display: flex;
-
-    align-items: center;
-
-    justify-content: center;
-
-    color: #FAF4E4;
-
-    text-decoration: none;
-
-    box-shadow: 0 3px 10px rgba(34, 34, 34, 0.581);
-
-    transition: 0.3s;
-
-}
-
-
-.social-icons a:hover {
-
-    transform: translateY(-5px);
-
-}
-
-
-/* ================================================= */
-/* PARTICIPAR */
-/* ================================================= */
-
-.participate {
-
-    background: #020202;
-
-}
-
-
-.participate-grid {
-
-    display: grid;
-
-    grid-template-columns: repeat(3, 1fr);
-
-    gap: 20px;
-
-}
-
-
-.participate-card {
-
-    background: #121212;
-
-    border-radius: 8px;
-
-    overflow: hidden;
-
-}
-
-
-.participate-card img {
-
-    width: 100%;
-
-    height: 240px;
-
-    object-fit: cover;
-
-    display: block;
-
-}
-
-
-.card-content {
-
-    padding: 25px;
-
-}
-
-
-.card-content h3 {
-
-    margin: 10px 0;
-
-    font-size: 22px;
-
-}
-
-
-.card-content p {
-
-    color: #666;
-
-    font-size: 13px;
-
-    line-height: 1.6;
-
-}
-
-/* ========================================= */
-/* SEÇÃO DOS 3 TÓPICOS */
-/* ========================================= */
-
-.topicos {
-    width: 100%;
-}
-
-
-/* ========================================= */
-/* CADA TÓPICO */
-/* ========================================= */
-
-.topico {
-
-    position: relative;
-
-    width: 100%;
-
-    height: 100vh;
-
-    min-height: 600px;
-
-    overflow: hidden;
-
-}
-
-
-/* ========================================= */
-/* IMAGEM */
-/* ========================================= */
-
-.topico-imagem {
-
-    position: absolute;
-
-    top: 0;
-    right: 0;
-
-    width: 100%;
-    height: 100%;
-
-    object-fit: cover;
-
-}
-
-
-/* ========================================= */
-/* BLOCO BRANCO */
-/* ========================================= */
-
-.topico-conteudo {
-
-    position: absolute;
-
-    left: 0;
-    top: 0;
-
-    width: 55%;
-    height: 100%;
-
-    background: rgb(8, 8, 8);
-
-    display: flex;
-
-    flex-direction: column;
-
-    justify-content: center;
-
-    padding: 8%;
-
-    /*
-    Cria a diagonal no lado direito
-    */
-
-    clip-path: polygon(
-        0 0,
-        75% 0,
-        100% 50%,
-        75% 100%,
-        0 100%
-    );
-
-}
-
-
-/* ========================================= */
-/* NÚMERO */
-/* ========================================= */
-
-.numero {
-
-    font-size: 14px;
-
-    letter-spacing: 3px;
-
-    margin-bottom: 25px;
-
-    color: #666;
-
-}
-
-
-/* ========================================= */
-/* TÍTULO */
-/* ========================================= */
-
-.topico-conteudo h2 {
-
-    font-size: clamp(45px, 5vw, 80px);
-
-    line-height: 0.95;
-
-    letter-spacing: -3px;
-
-    margin-bottom: 30px;
-
-}
-
-
-/* ========================================= */
-/* TEXTO */
-/* ========================================= */
-
-.topico-conteudo p {
-
-    max-width: 450px;
-
-    font-size: 18px;
-
-    line-height: 1.6;
-
-    color: #555;
-
-}
-
-
-
-
-/* ================================================= */
-/* SEÇÃO FINAL */
-/* ================================================= */
-
-.final-section {
-
-    display: flex;
-
-    justify-content: center;
-
-    align-items: center;
-
-    text-align: center;
-
-    
-    background-image:
-    
-        url("Imagens/mapa.png");
-        
-
-    background-size: cover;
-
-    background-position: center;
-
-    transform: translateY(60px);
-
-    background-color: #FAF4E4;
-
-}
-
-
-.final-section h2 {
-
-    font-size: 50px;
-
-    line-height: 1;
-
-    letter-spacing: -3px;
-
-    margin: -10px 0;
-
-    color: #121212;
-
-}
-
-
-.final-section a {
-    background-color: #121212;
-
-    color: #FAF4E4;
-
-    font-size: 13px;
-}
-
-/* ========================================= */
-/* ÁREA DOS TÓPICOS */
-/* ========================================= */
-
-.topicos {
-
-    position: relative;
-
-    width: 100%;
-
-}
-
-
-/* ========================================= */
-/* CADA TÓPICO */
-/* ========================================= */
-
-.topico {
-
-    position: sticky;
-
-    top: 0;
-
-    width: 100%;
-
-    height: 100vh;
-
-    min-height: 600px;
-
-    overflow: hidden;
-
-    opacity: 1;
-
-    transition: opacity 0.05s linear;
-
-}
-
-
-/* ========================================= */
-/* IMAGEM */
-/* ========================================= */
-
-.topico-imagem {
-
-    position: center;
-    transform: translateX(300px);
-    transform: translateY(00px);
-
-    top: 0;
-    left: 0;
-
-    width: 100%;
-    height: 100%;
-
-    object-fit: cover;
-
-}
-
-
-/* ========================================= */
-/* BLOCO BRANCO */
-/* ========================================= */
-
-.topico-conteudo {
-
-    position: absolute;
-
-    top: 0;
-    left: 0;
-
-    width: 58%;
-
-    height: 100%;
-
-    background: #121212;
-
-    display: flex;
-
-    flex-direction: column;
-
-    justify-content: center;
-
-    padding-left: 7%;
-
-    padding-right: 10%;
-
-    z-index: 2;
-
-}
-
-
-/* ========================================= */
-/* DIAGONAL */
-/* ========================================= */
-
-.topico-conteudo::after {
-
-    content: "";
-
-    position: absolute;
-
-    top: 0;
-
-    right: -180px;
-
-    width: 200px;
-
-    height: 100%;
-
-    background: #121212;
-
-    clip-path: polygon(
-        0 0,
-        0 100%,
-        100% 50%
-    );
-
-}
-
-
-/* ========================================= */
-/* NÚMERO */
-/* ========================================= */
-
-.numero {
-
-    font-size: 14px;
-
-    letter-spacing: 3px;
-
-    color: #FAF4E4;
-
-    margin-bottom: 25px;
-
-}
-
-
-/* ========================================= */
-/* TÍTULO */
-/* ========================================= */
-
-.topico-conteudo h2 {
-
-    font-size: clamp(45px, 6vw, 80px);
-
-    line-height: 0.95;
-
-    letter-spacing: -4px;
-
-    margin-bottom: 30px;
-
-}
-
-
-/* ========================================= */
-/* TEXTO */
-/* ========================================= */
-
-.topico-conteudo p {
-
-    max-width: 450px;
-
-    font-size: 15px;
-
-    line-height: 1.6;
-
-    color: #FAF4E4;
-
-}
-
-.topico {
-    position: sticky;
-    top: 0;
-    height: 100vh;
-}
-
-/* =========================================================
-   RODAPÉ - PLANETA
-========================================================= */
-
-.rodape-planeta {
-    width: 100%;
-    height: 135px;
-
-    background: #FAF4E4;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    overflow: hidden;
-}
-
-
-/* =========================================================
-   ÓRBITA
-========================================================= */
-
-.rodape-planeta__orbita {
-    position: relative;
-
-    width: 100px;
-    height: 100px;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-
-/* =========================================================
-   PLANETA
-========================================================= */
-
-.rodape-planeta__imagem {
-    position: absolute;
-
-    z-index: 2;
-
-    width: 70px;
-    height: 70px;
-
-    object-fit: contain;
-
-    border-radius: 50%;
-
-    animation: planeta-flutuar 4s ease-in-out infinite;
-}
-
-
-/* =========================================================
-   TEXTO CIRCULAR
-========================================================= */
-
-.rodape-planeta__texto {
-    position: absolute;
-
-    z-index: 3;
-
-    width: 90%;
-    height: 90%;
-
-    overflow: visible;
-
-    animation: texto-planeta-girar 15s linear infinite;
-}
-
-
-/* =========================================================
-   TEXTO
-========================================================= */
-
-.rodape-planeta__texto text {
-    fill: #121212;
-
-    font-family: "Poppins", Arial, sans-serif;
-
-    font-size: 47px;
-
-    font-weight: 600;
-
-    letter-spacing: 2px;
-
-    text-transform: uppercase;
-}
-
-
-/* =========================================================
-   ROTAÇÃO DO TEXTO
-========================================================= */
-
-@keyframes texto-planeta-girar {
-
-    from {
-        transform: rotate(0deg);
-    }
-
-    to {
-        transform: rotate(360deg);
-    }
-
-}
-
-
-/* =========================================================
-   MOVIMENTO SUTIL DO PLANETA
-========================================================= */
-
-@keyframes planeta-flutuar {
-
-    0%,
-    100% {
-        transform: translateY(0);
-    }
-
-    50% {
-        transform: translateY(-3px);
-    }
-
-}
-
-
-/* =========================================================
-   CELULAR
-========================================================= */
-
-@media (max-width: 600px) {
-
-    .rodape-planeta {
-        height: 70px;
-    }
-
-
-    .rodape-planeta__orbita {
-        width: 70px;
-        height: 70px;
-    }
-
-
-    .rodape-planeta__imagem {
-        width: 50px;
-        height: 50px;
-    }
-
-
-    .rodape-planeta__texto text {
-        font-size: 47px;
-
-        letter-spacing: 1.5px;
-    }
-
-}
-/* ================================================= */
-/* CELULAR */
-/* ================================================= */
-
-@media (max-width: 768px) {
-
-
-    .menu {
-
-        height: 65px;
-
-        padding: 0 20px;
-
-    }
-
-
-    nav {
-
-        display: none;
-
-    }
-
-
-    .hero {
-
-        padding: 10px 20px 20px;
-
-    }
-
-
-    .hero h1 {
-
-        font-size: 65px;
-
-        letter-spacing: -2px;
-
-    }
-    
-
-
-
-
-    .video-section,
-    .participate,
-    .final-section {
-
-        padding: 100px 20px;
-
-    }
-
-
-
-}
-
-
